@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SL Pips Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #f2f2f2;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      font-size: 16px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      background-color: #d9ecff;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>SL Pips Calculator</h2>
+
+  <label>Risk Per Trade ($)</label>
+  <input type="number" id="risk" oninput="calcSL()">
+
+  <label>Lot Size</label>
+  <input type="number" id="lot" step="0.01" oninput="calcSL()">
+
+  <label>Pip Value Per Lot ($)</label>
+  <input type="number" id="pip" oninput="calcSL()">
+
+  <div class="result">
+    SL Pips: <span id="sl">0</span>
+  </div>
+</div>
+
+<script>
+function calcSL(){
+  let risk = parseFloat(document.getElementById('risk').value);
+  let lot = parseFloat(document.getElementById('lot').value);
+  let pip = parseFloat(document.getElementById('pip').value);
+
+  if(risk && lot && pip){
+    let sl = risk / (lot * pip);
+    document.getElementById('sl').innerText = sl.toFixed(2);
+  }
+}
+</script>
+
+</body>
+</html>
